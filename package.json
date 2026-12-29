@@ -1,0 +1,26 @@
+{
+  "name": "claviculario-virtual",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite",
+    "lint": "tsc --noEmit",
+    "test": "node --test tests/logic.test.ts",
+    "preview": "vite preview"
+  },
+  "version": "1.0.0",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "type": "module"
+}
