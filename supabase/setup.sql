@@ -352,3 +352,12 @@ begin
   alter publication supabase_realtime add table public.checkout_requests;
 exception when others then null;
 end $$;
+
+-- ------------------------------------------------------------------- grants
+-- Privilégios de tabela (o RLS acima continua decidindo quem vê/escreve o quê;
+-- sem estes grants o PostgREST recusa até a leitura pública e o CRUD do
+-- gerenciador logado).
+grant select on public.keys, public.locations to anon, authenticated;
+grant insert, update, delete on public.keys, public.locations to authenticated;
+grant select on public.movements, public.checkout_requests to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
